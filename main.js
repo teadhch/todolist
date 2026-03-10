@@ -39,8 +39,42 @@ $(document).ready(function () {
       addTodo();
     }
   });
+  // 완료/미완료 토글 버튼 (수정 버튼 클릭시
+  $(document).on("click", ".toggle-btn", function () {
+    const id = Number($(this).data("id"));
+    toggleTodo(id);
+  });
+
+  // 할일 삭제
+  $(document).on("click", ".delete-btn", function () {
+    const id = Number($(this).data("id"));
+    deleteTodo(id);
+  });
 });
 
+function deleteTodo(id) {
+  todoList = todoList.filter(function (todo) {
+    return todo.id !== id;
+  });
+  saveTodos();
+  renderTodos();
+}
+
+function toggleTodo(id) {
+  //완료 -> 미완료, 미완료 -> 완료로 수정하는 함수
+  todoList = todoList.map(function (todo) {
+    // id : 수정하려고 누른 할일의 id
+    // todo.id 기존 배열에 저장되어 있는 할일
+    if (todo.id === id) {
+      // 수정하려는 할일 id를 찾았다면
+      todo.completed = !todo.completed; // 완 -> 미완, 미완 -> 완
+    }
+    return todo;
+  });
+
+  saveTodos();
+  renderTodos();
+}
 // 할일 추가
 function addTodo() {
   const text = $("#todoText").val().trim();
@@ -80,8 +114,8 @@ function addTodo() {
   $("#todoText").val("");
   $("#priorityRange").val(3);
   $("#importanceRange").val(3);
-  $("#priorityValue").val(3);
-  $("#importanceValue").val(3);
+  $("#priorityValue").text(3);
+  $("#importanceValue").text(3);
   $("#todoText").focus();
 }
 
